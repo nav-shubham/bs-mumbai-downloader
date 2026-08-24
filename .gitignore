@@ -1,0 +1,41 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# Environment files, secrets & credentials
+.env
+.env.*
+!.env.example
+config.toml
+session/
+*.session
+*.session-journal
+*.key
+*.pem
+*.cert
+*.p12
+*.pfx
+
+# Downloaded files & temporary artifacts
+downloads/
+*.pdf
+*.tmp
+*.log
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

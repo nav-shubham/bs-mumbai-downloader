@@ -1,0 +1,27 @@
+[project]
+name = "bs-downloader"
+version = "0.1.0"
+description = "Download latest Business Standard Mumbai edition PDF from Telegram"
+readme = "README.md"
+authors = [
+    { name = "Shubham Kadam" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "cryptg>=0.6.0",
+    "rich>=15.0.0",
+    "telethon>=1.44.0,<1.45.0",
+]
+
+[project.scripts]
+bs-downloader = "bs_downloader.main:main"
+bs-mumbai-downloader = "bs_downloader.main:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]

@@ -1,0 +1,14 @@
+[telegram]
+# Telegram API credentials from https://my.telegram.org/apps
+api_id = 0
+api_hash = ""
+channel = "business_standard_newspapers_pdf"
+session_path = "session/bs_downloader"
+
+[download]
+target_folder = "downloads"
+edition_keyword = "mumbai"   # case-insensitive match against filename/caption
+publisher_keyword = "bs"     # optional secondary filter
+scan_message_limit = 100      # how many recent messages to scan per run
+filename_pattern = "BS_Mumbai_{date}.pdf"   # {date} -> DD-MM-YYYY
+auto_open = false             # automatically open the PDF in default viewer after download
