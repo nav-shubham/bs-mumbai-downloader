@@ -17,7 +17,7 @@ def clean_env(monkeypatch: pytest.MonkeyPatch):
 def test_load_config_missing_file(tmp_path: Path):
     missing_config = tmp_path / "non_existent.toml"
     with pytest.raises(ConfigError, match="Specified configuration file does not exist"):
-        load_config(missing_config)
+        load_config(missing_config, load_env=False)
 
 
 def test_load_config_unconfigured_credentials(tmp_path: Path):
@@ -34,9 +34,9 @@ target_folder = "downloads"
         """
     )
     with pytest.raises(ConfigError, match="Telegram API credentials are not configured"):
-        load_config(config_file, validate_auth=True)
+        load_config(config_file, validate_auth=True, load_env=False)
 
-    cfg = load_config(config_file, validate_auth=False)
+    cfg = load_config(config_file, validate_auth=False, load_env=False)
     assert cfg.telegram.api_id == 0
     with pytest.raises(ConfigError, match="Telegram API credentials are not configured"):
         from bs_downloader.config import validate_credentials
@@ -59,7 +59,7 @@ target_folder = "downloads"
         """
     )
 
-    cfg = load_config(config_file, validate_auth=True)
+    cfg = load_config(config_file, validate_auth=True, load_env=False)
     assert cfg.telegram.api_id == 99887766
     assert cfg.telegram.api_hash == "hash_from_env_var"
 
@@ -80,7 +80,7 @@ target_folder = "downloads"
         """
     )
 
-    cfg = load_config(config_file, validate_auth=True, dotenv_path=dotenv_file)
+    cfg = load_config(config_file, validate_auth=True, dotenv_path=dotenv_file, load_env=True)
     assert cfg.telegram.api_id == 55443322
     assert cfg.telegram.api_hash == "hash_from_dotenv"
 
@@ -105,7 +105,7 @@ scan_message_limit = 50
 filename_pattern = "BS_{{date}}.pdf"
         """
     )
-    cfg = load_config(config_file)
+    cfg = load_config(config_file, load_env=False)
     assert cfg.telegram.api_id == 12345678
     assert cfg.telegram.api_hash == "abcdef0123456789abcdef0123456789"
     assert cfg.telegram.channel == "test_channel"

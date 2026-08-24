@@ -116,6 +116,7 @@ def load_config(
     config_path: Path | str | None = None,
     validate_auth: bool = False,
     dotenv_path: Path | None = None,
+    load_env: bool = True,
 ) -> AppConfig:
     """Load configuration from .env and config.toml.
 
@@ -123,6 +124,7 @@ def load_config(
         config_path: Optional path to config file. If None, auto-detected.
         validate_auth: If True, validates api_id and api_hash immediately.
         dotenv_path: Optional path to .env file.
+        load_env: If True, automatically loads key-value pairs from .env.
 
     Returns:
         AppConfig instance with resolved paths.
@@ -131,7 +133,8 @@ def load_config(
         ConfigError: If config file is missing, malformed, or has invalid credentials.
     """
     root = find_project_root()
-    load_dotenv(dotenv_path)
+    if load_env:
+        load_dotenv(dotenv_path)
 
     if config_path:
         path = Path(config_path).resolve()
